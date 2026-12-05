@@ -470,6 +470,11 @@ export function formatBashTruncationHints(
 	if (details.fullOutputPath) {
 		hints.push(`full output: ${details.fullOutputPath}`);
 	}
+	// pi 1.8.0 reports why a truncated result could not be written to a file
+	// (for example a missing temp directory) instead of only omitting the path.
+	if (details.fullOutputError) {
+		hints.push(`full output not saved: ${details.fullOutputError}`);
+	}
 	if (hints.length === 0) {
 		return "";
 	}
